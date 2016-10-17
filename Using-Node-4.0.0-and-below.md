@@ -15,7 +15,7 @@ require('core-js/es6/promise');
 var ssim = require('ssim.js');
 
 function successSSIM(out) {
-  console.log('SSIM: ' + out.mssim + ' (generated in: ' + out.performance + 'ms)');
+  console.log('MSSIM: ' + out.mssim + ' (done in: ' + out.performance + 'ms)');
 }
 
 function errorSSIM(msg) {
