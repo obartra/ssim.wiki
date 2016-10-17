@@ -1,5 +1,3 @@
-# Node < 4.0.0
-
 If you are running an old version of Node without [Promise support](http://node.green/#Promise) you will need to polyfill it. Integration tests use [babel](https://babeljs.io) + [core-js](https://github.com/zloirock/core-js) for that reason.
 
 You can install both packages with:
