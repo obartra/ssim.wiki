@@ -13,10 +13,10 @@ $ ./node_modules/.bin/ssim --help
 Usage: ssim img1 img2 [options]
 
 Options:
-  --help           Show help                                                               [boolean]
-  --version        Show version number                                                     [boolean]
-  -t, --threshold  exit 0 if mssim >= threshold, exit 1 otherwise                           [number]
-  -q, --quiet      Prints only the mean ssim value                                  [default: false]
+  --help           Show help
+  --version        Show version number
+  -t, --threshold  exit 0 if mssim >= threshold, exit 1 otherwise
+  -q, --quiet      Prints only the mean ssim value
 
 Examples:
   ssim img1.png img2.png
