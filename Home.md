@@ -1,4 +1,4 @@
-## Welcome to the wiki!
+Hi there!
 
 If you run into any issues when using this package or have any questions that aren't answered on the sections below, [create an issue](https://github.com/obartra/ssim/issues/new).
 
