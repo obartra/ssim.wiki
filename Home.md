@@ -1,13 +1,9 @@
-## SSIM.js Wiki
+## Welcome to the wiki!
 
-The goal of this project is to implement a fully-tested, exact reproduction of the original Matlab scripts to compute SSIM. It also needs to be easy to use, performant and work in as many environments as reasonably possible.
+If you run into any issues when using this package or have any questions that aren't answered on the sections below, [create an issue](https://github.com/obartra/ssim/issues/new).
 
-### Issues
-
-If you run into any issues when using this package, or have any questions the wiki doesn't answer, create an issue [here](https://github.com/obartra/ssim/issues/new).
-
-### Documentation
-
-Code documentation is hosted by doclets.io and is available [here](https://doclets.io/obartra/ssim/master).
-
-[![](https://doclets.io/obartra/ssim/master.svg)](https://doclets.io/obartra/ssim/master)
+- [FAQ](https://github.com/obartra/ssim/wiki/FAQ)
+- [Old Node and Browsers](https://github.com/obartra/ssim/wiki/Old-Node-and-Browsers)
+- [Project Roadmap](https://github.com/obartra/ssim/wiki/Project-Roadmap)
+- [Results Validation](https://github.com/obartra/ssim/wiki/Results-Validation)
+- [Usage](https://github.com/obartra/ssim/wiki/Usage)
