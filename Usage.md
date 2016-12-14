@@ -16,7 +16,7 @@ For CLI specific usage, check the dedicated page [here](https://github.com/obart
 | ----------- | ------ | -------- | ----------------------- | -------------------------------------------- |
 | img1        | String | yes      | URL of the first image  | URL, Buffer or file path to the first image  |
 | img2        | String | yes      | URL of the second image | URL, Buffer or file path to the second image |
-| options     | Object | no       | See [Parameters](https://github.com/obartra/ssim/wiki/Usage#parameters)          | See [Parameters](https://github.com/obartra/ssim/wiki/Usage#parameters) |
+| options     | Object | no       | See [Options](https://github.com/obartra/ssim/wiki/Usage#options)          | See [Options](https://github.com/obartra/ssim/wiki/Usage#options) |
 
 If you want use the `options` parameter you could call `ssim.js` with:
 
@@ -68,7 +68,7 @@ You can edit a similar node example [here](https://runkit.com/obartra/runkit-npm
 
 You can view a Node and Web SSIM comparision playground [here](https://ssim-comparison.gomix.me/).
 
-## Parameters
+## Options
 
 You can pass a 3rd parameter containing a plain object and any of the following options:
 
