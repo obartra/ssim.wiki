@@ -90,5 +90,3 @@ You can pass a 3rd parameter containing a plain object and any of the following 
 - There are 2 `ssim` options:
   - `'original'`: Uses a line-by-line port of the Matlab scripts and attempts to match them as closely as possible
   - `'fast'`: (default) Uses a mathematically equivalent approach to 'original' but it's faster. By not focusing on a line-by-line port, it uses two 1-dimensional filters instead of a 2-D gaussian which results on a 2-3x performance improvement.
-
-To view the steps taken to validate the results, check the wiki page [here](https://github.com/obartra/ssim/wiki/Results-Validation).
