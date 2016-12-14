@@ -6,6 +6,8 @@ ssim(img1, img2, options)
   .catch(error);
 ```
 
+For CLI specific usage, check the dedicated page [here](https://github.com/obartra/ssim/wiki/CLI).
+
 ## Input
 
 `ssim.js` takes 2 paths to images and a 3rd optional parameter for additional options:
@@ -58,7 +60,7 @@ More succinctly:
 import ssim from 'ssim.js';
 
 ssim('./img1.jpg', './img2.jpg')
-	.then(out => console.log(`SSIM: ${out.mssim} (generated in: ${out.performance}ms)`))
+	.then(out => console.log(`SSIM: ${out.mssim} (${out.performance}ms)`))
 	.catch(err => console.error('Error generating SSIM', err));
 ```
 
