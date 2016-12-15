@@ -86,7 +86,7 @@ You can pass a 3rd parameter containing a plain object and any of the following 
 - There are 3 `downsample` options:
   - `false`: disables downsizing
   - `'original'`: (default) implements the same downsizing than the original Matlab scripts
-  - `fast`: relies on the `canvas` to do the downsizing (may lead to different results)
+  - `'fast'`: relies on the `canvas` to do the downsizing (may lead to different results)
 - There are 2 `ssim` options:
   - `'original'`: Uses a line-by-line port of the Matlab scripts and attempts to match them as closely as possible
   - `'fast'`: (default) Uses a mathematically equivalent approach to 'original' but it's faster. By not focusing on a line-by-line port, it uses two 1-dimensional filters instead of a 2-D gaussian which results on a 2-3x performance improvement.
