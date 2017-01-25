@@ -79,7 +79,7 @@ You can pass a 3rd parameter containing a plain object and any of the following 
 | k2         | 0.03       | The second stability constant                |
 | bitDepth   | 8          | The number of bits used to encode each pixel |
 | downsample | 'original' | `false` / `'original'` / `'fast'`            |
-| ssim       | 'fast'     | `'original'` / `'fast'`                      |
+| ssim       | 'fast'     | `'original'` / `'fast'` / `'bezkrovny'`      |
 
 - Setting `k1` or `k2` to `0` will use UQI (Universal Quality Index) since it's a subset of SSIM (when C1 or C2 are 0)
 - When using `canvas` images will be retrieved as 8 bits/channel. You can use the `bitDepth` parameter to modify how SSIM computes the value but it will have no effect on how the image is read
@@ -87,6 +87,7 @@ You can pass a 3rd parameter containing a plain object and any of the following 
   - `false`: disables downsizing
   - `'original'`: (default) implements the same downsizing than the original Matlab scripts
   - `'fast'`: relies on the `canvas` to do the downsizing (may lead to different results)
-- There are 2 `ssim` options:
+- There are 3 `ssim` options:
   - `'original'`: Uses a line-by-line port of the Matlab scripts and attempts to match them as closely as possible
   - `'fast'`: (default) Uses a mathematically equivalent approach to 'original' but it's computationally faster.
+  - `'bezkrovny'`: Uses an even faster approach that similarly correlates with SSIM but doesn't match the original results exactly.
