@@ -15,3 +15,13 @@ Thus, this project focuses on the exact reproduction of the Matlab scripts resul
 | correlation: 0.828, root-mean-square-error: 68.752 | correlation: 0.821, root-mean-square-error: 68.752 |
 
 You can find more information on how these graphs where generated [here](https://github.com/obartra/ssim/blob/master/generate/README.md).
+
+Bezkrovny's SSIM implementation is also available. The following graph shows how these different algorithms correlate with MOS for different kinds of distorsions from the LIVE dataset Release 2:
+
+| JPEG Results                                         | Gaussian Blur                                     |
+| ---------------------------------------------------- | ---------------------------------------------------- |
+| ![](https://github.com/obartra/ssim/blob/master/generate/bezkrovny/jpeg.png) | ![](https://github.com/obartra/ssim/blob/master/generate/bezkrovny/gblur.png) |
+| White Noise                                         | Fast Fading                                     |
+| ![](https://github.com/obartra/ssim/blob/master/generate/bezkrovny/wn.png) | ![](https://github.com/obartra/ssim/blob/master/generate/bezkrovny/fastfading.png) |
+
+Additional information on this graph and how to replicate it is available [here](https://github.com/obartra/ssim/blob/master/generate/bezkrovny/README.md).
