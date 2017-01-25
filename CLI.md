@@ -13,15 +13,17 @@ $ ./node_modules/.bin/ssim --help
 Usage: ssim img1 img2 [options]
 
 Options:
-  --help           Show help
-  --version        Show version number
-  -t, --threshold  exit 0 if mssim >= threshold, exit 1 otherwise
-  -q, --quiet      Prints only the mean ssim value
+  --help           Show help                                                               [boolean]
+  --version        Show version number                                                     [boolean]
+  -t, --threshold  exit 0 if mssim >= threshold, exit 1 otherwise                           [number]
+  -a, --algorithm  SSIM algorithm to use: fast/original/bezkrovny                  [default: "fast"]
+  -q, --quiet      Prints only the mean ssim value                                  [default: false]
 
 Examples:
   ssim img1.png img2.png
   ssim img1.png img2.png --quiet
   ssim img1.png img2.png --threshold 0.95
+  ssim img1.png img2.png --algorithm bezkrovny
   ssim https://url.jpg https://url2.jpg
 
 For more information, check the wiki at https://github.com/obartra/ssim/wiki/CLI
@@ -58,3 +60,8 @@ $ ./node_modules/.bin/ssim img1.jpg img2.jpg --quiet
 ```
 
 
+`algorithm` allows you to specify the SSIM implementation to use. 3 Options are available:
+
+1. `original`: Is a direct port of the original Matlab scripts
+2. `fast`: Is a mathematically equivalent but faster version of the original scripts
+3. `bezkrovny`: Is a SSIM implementation that's significantly faster but doesn't match the original results
