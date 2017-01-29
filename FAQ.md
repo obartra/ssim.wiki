@@ -13,3 +13,10 @@ Results may diverge, usually by less than 1*10^-3, but these small differences a
 ## Error 'Image given has not completed loading'
 
 The error description is a bit misleading, most likely you are missing the jpeg library. See [here](https://stackoverflow.com/questions/24944987/node-canvas-resemble-js-error-image-given-has-not-completed-loading-at-load) for more info
+
+## Compiling node-gyp using a specific visual studio version (windows)
+
+The following links may be useful for debugging
+
+- https://github.com/nodejs/node-gyp#command-options
+- https://github.com/Automattic/node-canvas/issues/427#issuecomment-52613233
