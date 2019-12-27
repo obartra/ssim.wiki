@@ -1,9 +1,7 @@
 The API is the same on Node and on the browser:
 
-```javascript
-ssim(img1, img2, options)
-  .then({ mssim, ssim_map, performance })
-  .catch(error);
+```js
+const { mssim, ssim_map, performance } = ssim(imgBuffer1, imgBuffer2, options)
 ```
 
 For CLI specific usage, check the dedicated page [here](https://github.com/obartra/ssim/wiki/CLI).
@@ -12,28 +10,27 @@ For CLI specific usage, check the dedicated page [here](https://github.com/obart
 
 `ssim.js` takes 2 paths to images and a 3rd optional parameter for additional options:
 
-| Parameter   | Type   | Required | Browser                 | Node                                         |
-| ----------- | ------ | -------- | ----------------------- | -------------------------------------------- |
-| img1        | String | yes      | URL of the first image  | URL, Buffer or file path to the first image  |
-| img2        | String | yes      | URL of the second image | URL, Buffer or file path to the second image |
-| options     | Object | no       | See [Options](https://github.com/obartra/ssim/wiki/Usage#options)          | See [Options](https://github.com/obartra/ssim/wiki/Usage#options) |
+| Parameter   | Type   | Required | Browser                    |
+| ----------- | ------ | -------- | -------------------------- |
+| imgBuffer1  | String | yes      | Buffer of the first image  |
+| imgBuffer2  | String | yes      | Buffer of the second image |
+| options     | Object | no       | See [Options](https://github.com/obartra/ssim/wiki/Usage#options)          |
 
-If you want use the `options` parameter you could call `ssim.js` with:
+If you want use the `options` parameter you can call `ssim.js` with:
 
-```javascript
-
+```js
 import ssim from 'ssim.js';
 
-ssim('./img1.jpg', './img2.jpg', { downsample: 'fast' })
+const out = ssim('./img1.jpg', './img2.jpg', { downsample: 'fast' })
 ```
 
 ## Output
 
-The returned value is a promise that resolves with the mean ssim value (`mssim`), the time needed to load the images and perform the computation (`performance`) and the ssim window matrix (`ssim_map`).
+The returned value is an object that contains the mean ssim value (`mssim`), the time needed to perform the computation (`performance`) and the ssim window matrix (`ssim_map`).
 
 `ssim_map` matrix is of the form:
 
-```javascript
+```js
 {
   data: Number[],
   width: Number,
@@ -55,18 +52,20 @@ More succinctly:
 
 ## Example
 
-```javascript
-
+```js
 import ssim from 'ssim.js';
 
-ssim('./img1.jpg', './img2.jpg')
-	.then(out => console.log(`SSIM: ${out.mssim} (${out.performance}ms)`))
-	.catch(err => console.error('Error generating SSIM', err));
+try {
+  const out = ssim('./img1.jpg', './img2.jpg')
+  console.log(`SSIM: ${out.mssim} (${out.performance}ms)`)
+} catch (err) {
+  console.error('Error generating SSIM', err);
+}
 ```
 
 You can edit a similar node example [here](https://runkit.com/obartra/runkit-npm-ssim-js).
 
-You can view a Node and Web SSIM comparision playground [here](https://ssim-comparison.gomix.me/).
+You can view a Node and Web SSIM comparison playground [here](https://ssim-comparison.gomix.me/).
 
 ## Options
 
