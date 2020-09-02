@@ -71,14 +71,14 @@ You can view a Node and Web SSIM comparison playground [here](https://ssim-compa
 
 You can pass a 3rd parameter containing a plain object and any of the following options:
 
-| Parameter  | Default    | Description                                  |
-| ---------- | ---------- | -------------------------------------------- |
-| windowSize | 11         | window size for the SSIM map                 |
-| k1         | 0.01       | The first stability constant                 |
-| k2         | 0.03       | The second stability constant                |
-| bitDepth   | 8          | The number of bits used to encode each pixel |
-| downsample | 'original' | `false` / `'original'` / `'fast'`            |
-| ssim       | 'fast'     | `'original'` / `'fast'` / `'bezkrovny'`      |
+| Parameter  | Default    | Description                                          |
+| ---------- | ---------- | ---------------------------------------------------- |
+| windowSize | 11         | window size for the SSIM map                         |
+| k1         | 0.01       | The first stability constant                         |
+| k2         | 0.03       | The second stability constant                        |
+| bitDepth   | 8          | The number of bits used to encode each pixel         |
+| downsample | 'original' | `false` / `'original'` / `'fast'`                    |
+| ssim       | 'weber'     | `'original'` / `'fast'` / `'bezkrovny'` / `'weber'` |
 
 - Setting `k1` or `k2` to `0` will use UQI (Universal Quality Index) since it's a subset of SSIM (when C1 or C2 are 0)
 - When using `canvas` images will be retrieved as 8 bits/channel. You can use the `bitDepth` parameter to modify how SSIM computes the value but it will have no effect on how the image is read
@@ -88,5 +88,6 @@ You can pass a 3rd parameter containing a plain object and any of the following 
   - `'fast'`: relies on the `canvas` to do the downsizing (may lead to different results)
 - There are 3 `ssim` options:
   - `'original'`: Uses a line-by-line port of the Matlab scripts and attempts to match them as closely as possible
-  - `'fast'`: (default) Uses a mathematically equivalent approach to 'original' but it's computationally faster.
-  - `'bezkrovny'`: Uses an even faster approach that similarly correlates with SSIM but doesn't match the original results exactly.
+  - `'fast'`: Uses a mathematically equivalent approach to 'original' but it's computationally faster.
+  - `'bezkrovny'`: Uses a faster approach that similarly correlates with SSIM but doesn't match the original results exactly.
+  - `'weber'`: (default) Is the fastest approach. Similar to Bezkrovny's, the results are close to but don't match the original SSIM results.
