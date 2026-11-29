@@ -4,15 +4,11 @@ Compare two decoded RGBA images synchronously and get a structural-similarity
 score plus a local map. The same API works in Node.js and evergreen browsers,
 with TypeScript declarations and no runtime dependencies.
 
-**This is the prepared, unpublished 4.x documentation.** The last checked stable
-npm release is **3.5.0**. Its shared API works, but the new `gaussian` author profile
-and 4.x behavior are not available by installing 3.5.0. Nothing in this local wiki
-refresh has been published.
+[Quick start](https://github.com/obartra/ssim/blob/master/README.md#quick-start) · [Interactive demo](https://github.com/obartra/ssim/blob/master/demo/README.md) · [API](https://github.com/obartra/ssim/wiki/Usage)
 
-For installation and a first complete call, start with the
-[README quick start](https://github.com/obartra/ssim/blob/master/README.md#quick-start). To use the new profile now,
-[build and install the local candidate](https://github.com/obartra/ssim/blob/master/README.md#try-the-candidate-locally).
-Then choose the task below.
+Version 4 defaults to the original authors' Gaussian SSIM reference, with
+MATLAB-compatible luminance and scale alignment. Consumers need no runtime dependencies. The complete core is 4.72 KiB gzip;
+[measured bundle sizes](https://github.com/obartra/ssim/blob/master/docs/bundle-size.json) include the optional browser entry.
 
 ## Start with the task
 
@@ -27,22 +23,23 @@ Then choose the task below.
 
 ## Choose a profile
 
-In the 4.x candidate, `{ ssim: 'gaussian' }` selects the authors' Gaussian settings,
-including corrected MATLAB luminance and sampling alignment. The recorded full
-reference run reproduces all 1,167 published LIVE/IVC scores to floating-point
-precision. See the linked study for exact error bounds, settings and limitations.
+`ssim(a,b)` selects the author-reference Gaussian profile. The published LIVE/IVC
+validation checks all 1,167 scores to floating-point precision; see the study for
+exact bounds and settings. Use `{ ssim: 'weber' }` for the previous default pipeline.
+`fast` and `original` retain legacy Gaussian behavior; Bezkrovny provides coarse
+blocks. Their scores are not all interchangeable.
 
-`ssim(a,b)` still uses Weber for compatibility. `fast` and `original` retain the
-old Gaussian pipeline; Bezkrovny offers coarse blocks. Their outputs are not all
-numerically interchangeable. A score is not a percentage or an exact-byte equality
-assertion, and `mssim` does not mean the separate MS-SSIM algorithm.
+A score is not a percentage or exact-pixel equality check. `mssim` means mean
+SSIM, not the separate MS-SSIM algorithm. See [Migration](https://github.com/obartra/ssim/wiki/Migration) when
+upgrading existing thresholds and [browser loading](https://github.com/obartra/ssim/wiki/Node-and-Browsers)
+for convenient URL/File input, Canvas and workers.
 
 ## Contribute and maintain
 
 - [Validation](https://github.com/obartra/ssim/wiki/Validation): equations, full maps, published scores, package and browser gates.
 - [Contributor agreements](https://github.com/obartra/ssim/wiki/Contributors): attribution, original terms and prepared signing enforcement.
 - [Dependencies](https://github.com/obartra/ssim/wiki/Dependencies): tool/dependency decisions and retired code.
-- [Modernization](https://github.com/obartra/ssim/wiki/Modernization): architecture and the local candidate.
+- [Modernization](https://github.com/obartra/ssim/wiki/Modernization): architecture and implementation.
 - [Release](https://github.com/obartra/ssim/wiki/Release), [release status](https://github.com/obartra/ssim/wiki/Release-status) and [setup access](https://github.com/obartra/ssim/wiki/Setup-access): verified local evidence and remaining external steps.
 - [All-mode study](https://github.com/obartra/ssim/wiki/All-mode-optimization): dated optimization experiments.
 
