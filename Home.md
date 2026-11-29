@@ -8,6 +8,7 @@ TypeScript declarations and no runtime dependencies. Image loading is separate.
 - [Migration](https://github.com/obartra/ssim/wiki/Migration): the proposed 4.x contract and platform changes.
 - [Library comparison](https://github.com/obartra/ssim/wiki/Comparison): reproducible timings, native/JS alternatives, and metric/output differences.
 - [Algorithms and equivalence](https://github.com/obartra/ssim/wiki/Algorithms): the SSIM equation, weighting/sampling, and full-map corpus evidence.
+- [All-mode optimization](https://github.com/obartra/ssim/wiki/All-mode-optimization): broader references, paired timings, and the decision to retain `fast`.
 - [Performance](https://github.com/obartra/ssim/wiki/Performance): measured JS improvements and excluded WASM/Go experiments.
 - [Validation](https://github.com/obartra/ssim/wiki/Validation): numerical, package, browser, and research checks.
 - [Results validation](https://github.com/obartra/ssim/wiki/Results-Validation): historical scientific comparisons.

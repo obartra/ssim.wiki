@@ -9,6 +9,7 @@
 
 - [Library comparison](https://github.com/obartra/ssim/wiki/Comparison)
 - [Algorithms and equivalence](https://github.com/obartra/ssim/wiki/Algorithms)
+- [All-mode optimization](https://github.com/obartra/ssim/wiki/All-mode-optimization): broader references, paired timings, and the decision to retain `fast`.
 - [Performance](https://github.com/obartra/ssim/wiki/Performance)
 - [Validation](https://github.com/obartra/ssim/wiki/Validation)
 - [Migration](https://github.com/obartra/ssim/wiki/Migration)

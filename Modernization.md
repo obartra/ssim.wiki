@@ -64,8 +64,8 @@ or WASM runtime in the package. See [Performance](https://github.com/obartra/ssi
 ## Validation evidence
 
 Final checks on Node 24.22.3 pass after a clean `npm ci`: lint, build, source/test
-TypeScript checks, 105 native tests, and 100% native V8 unit coverage for lines,
-branches, and functions. The 99 unit tests also pass on minimum Node 22.14 and
+TypeScript checks, 108 native tests, and 100% native V8 unit coverage for lines,
+branches, and functions. The 102 unit tests also pass on minimum Node 22.14 and
 Node 26.13.1. IVC scientific cases run separately from the unit coverage gate;
 V8 metrics are not interchangeable with former Istanbul statement coverage.
 
@@ -88,7 +88,7 @@ an actual LIVE-image smoke comparison with the stored reference.
 ## Local completion and external release
 
 Repository docs and the local wiki clone describe the same candidate. The package,
-source patch, wiki patch, and [completion checklist](https://github.com/obartra/ssim/wiki/Completion) are prepared
+source patch, wiki patch, and [completion checklist](https://github.com/obartra/ssim/blob/master/docs/Completion.md) are prepared
 for local review. No push, repository unarchive, npm publication, or remote wiki
 edit occurred in the completed local milestone. Release follow-through was later
 authorized; see [Release status](https://github.com/obartra/ssim/wiki/Release-status) for the current access/approval
@@ -101,3 +101,10 @@ release guard checks the exact candidate/tag and cannot publish by itself.
 
 The README now includes runnable examples and the [multi-library comparison](https://github.com/obartra/ssim/wiki/Comparison),
 with isolated benchmark dependencies and explicit sampling/output differences.
+
+The broader follow-up uses contiguous row preparation and dedicated Gaussian hot
+kernels. `original` prepares/reuses Float64 planes; `fast` retains compact byte
+inputs when appropriate. Small default byte Bezkrovny blocks use rescaled integer
+moments, with centered fallback for other cases. The all-mode study records the
+measured gains and memory/browser tradeoffs. `fast` remains faster than `original`
+on all matched Node/browser cases, so no algorithm is deprecated.
