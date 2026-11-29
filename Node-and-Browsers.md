@@ -1,141 +1,77 @@
-> If you are using an old version of SSIM.js it may include image loading. It has been removed from recent versions to keep this library focused on the SSIM algorithm. The implementations below show how to load images on both Node and the web and provide the results to ssim.js.
+# Loading images in Node and browsers
 
-## Node
+SSIM.js compares decoded RGBA pixels. Image decoding stays in your application.
+These examples use named imports and preserve image dimensions.
 
-Loading images on node can be tricky, requiring [node-gyp](https://www.npmjs.com/package/node-gyp) and a couple libraries to help loading. The following implementation is similar to what's used in the node tests and produces equivalent results to the browser version below:
+## Node.js
+
+Install a decoder separately:
+
+```sh
+npm install ssim.js sharp
+```
+
+Save as `compare.mjs`, then run `node compare.mjs first.png second.png`:
 
 ```js
-import fs from "fs";
-import http from "https";
-import Canvas from "canvas";
-import imageType from "image-type";
-import bmp from "bmp-js";
+import sharp from "sharp";
+import { ssim } from "ssim.js";
 
-/**
- * If `limit` is set, it will return proportional dimensions to `width` and `height` with the
- * smallest dimesion limited to `limit`.
- */
-export function getLimitDimensions(
-  width: number,
-  height: number,
-  limit?: number
-) {
-  if (limit && width >= limit && height >= limit) {
-    const ratio = width / height;
-
-    if (ratio > 1) {
-      return { height: limit, width: Math.round(limit / ratio) };
-    }
-    return { height: Math.round(limit * ratio), width: limit };
-  }
-  return { width, height };
+async function readPixels(path) {
+  const { data, info } = await sharp(path)
+    .rotate()
+    .toColourspace("srgb")
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  return {
+    width: info.width,
+    height: info.height,
+    data: new Uint8ClampedArray(data),
+  };
 }
 
-/**
- * Parses the buffer data and returns it. If `limit` is set, it will make sure the smallest dimesion
- * will at most be of size `limit`.
- */
-function parse(data: Buffer, limit: number): Promise<ImageData> {
-  const { ext = "" } = imageType(data) || {};
-
-  return new Promise((resolve, reject) => {
-    if (ext === "bmp") {
-      resolve(bmp.decode(data));
-    } else {
-      Canvas.loadImage(data)
-        .then(img => {
-          const { width, height } = getLimitDimensions(
-            img.width,
-            img.height,
-            limit
-          );
-          const canvas = Canvas.createCanvas(width, height);
-          const ctx = canvas.getContext("2d");
-
-          ctx.drawImage(img, 0, 0, img.width, img.height, 0, 0, width, height);
-
-          return ctx.getImageData(0, 0, width, height);
-        })
-        .then(resolve)
-        .catch(reject);
-    }
-  });
-}
-
-function loadUrl(url: string): Promise<Buffer> {
-  return new Promise((resolve, reject) => {
-    http
-      .get(url)
-      .on("response", res => {
-        const chunks: Buffer[] = [];
-
-        res.on("data", data => chunks.push(data));
-        res.on("end", () => {
-          resolve(Buffer.concat(chunks));
-        });
-      })
-      .on("error", reject);
-  });
-}
-
-function loadFs(path: string): Promise<Buffer> {
-  return new Promise((resolve, reject) => {
-    fs.readFile(path, (err, data) => {
-      if (err) {
-        reject(err);
-        return;
-      }
-
-      resolve(data);
-    });
-  });
-}
-
-export function readpixels(
-  url: string | Buffer,
-  limit = 0
-): Promise<ImageData> {
-  let bufferPromise;
-
-  if (Buffer.isBuffer(url)) {
-    bufferPromise = Promise.resolve(url);
-  } else if (typeof url === "string" && url.startsWith("http")) {
-    bufferPromise = loadUrl(url);
-  } else if (typeof url === "string") {
-    bufferPromise = loadFs(url);
-  } else {
-    throw new Error("Invalid format used");
-  }
-  return bufferPromise.then(bufferData => parse(bufferData, limit));
-}
+const [first, second] = await Promise.all(
+  process.argv.slice(2).map(readPixels),
+);
+if (!first || !second) throw new Error("Provide two image paths");
+console.log(ssim(first, second).mssim);
 ```
+
+This example compares RGB channels and ignores alpha, as the core algorithm does.
+For rendered transparency comparisons, add `.flatten({ background: '#ffffff' })`
+before `.ensureAlpha()` for both inputs. Normalize dimensions explicitly if needed;
+resizing changes the comparison and should be part of your chosen test policy.
 
 ## Browsers
 
-The easiest way to load the images on the browser is to rely on canvas and import them as a buffer something like this:
+With a bundler, import `ssim` as above. Without a bundler, load a version-pinned
+`dist/ssim.web.js` (plain script, not AMD/UMD) from your chosen CDN and call `ssim.ssim(first, second)`.
 
 ```js
-function readpixels(url, limit = 0) {
-  const img = new Image()
-  const canvas = document.createElement('canvas')
-  const ctx = canvas.getContext('2d')
-
-  return new Promise((resolve, reject) => {
-    img.onload = () => {
-      const { width, height } = getLimitDimensions(img.width, img.height, limit)
-
-      if (width === 0 || height === 0) {
-        return reject('Failed to load image')
-      }
-
-      canvas.width = width
-      canvas.height = height
-
-      ctx.drawImage(img, 0, 0, img.width, img.height, 0, 0, width, height)
-      return resolve(ctx.getImageData(0, 0, width, height))
-    }
-    img.onerror = reject
-    img.src = url
-  })
+async function readPixels(url) {
+  const image = new Image();
+  image.crossOrigin = "anonymous";
+  image.src = url;
+  await image.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Canvas 2D is unavailable");
+  context.drawImage(image, 0, 0);
+  return context.getImageData(0, 0, canvas.width, canvas.height);
 }
+
+const [first, second] = await Promise.all([
+  readPixels("/first.png"),
+  readPixels("/second.png"),
+]);
+console.log(ssim(first, second).mssim); // imported named function
 ```
+
+Cross-origin image servers must allow CORS, or canvas pixel reads will fail. Loading
+and decoding are asynchronous; comparison is synchronous. For large images, run
+comparison in a worker to keep the UI responsive. Decoder and color-management
+differences can change pixels across environments, so share decoded fixtures when
+checking exact numerical equivalence.
