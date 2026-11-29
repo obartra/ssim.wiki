@@ -13,14 +13,15 @@ MATLAB-compatible luminance and scale alignment. Consumers need no runtime depen
 
 ## Start with the task
 
-| Task                                                   | Read                                                                                                     |
-| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| Compare decoded pixels and understand the result       | [Usage](https://github.com/obartra/ssim/wiki/Usage)                                                                                     |
-| Load files, use Canvas, or move work off the UI thread | [Node and browsers](https://github.com/obartra/ssim/wiki/Node-and-Browsers)                                                             |
-| Choose a reference-faithful or compatible profile      | [Algorithms](https://github.com/obartra/ssim/wiki/Algorithms) and [FAQ](https://github.com/obartra/ssim/wiki/FAQ)                                                      |
-| Check numerical correctness against the papers         | [Author-reference fidelity](https://github.com/obartra/ssim/wiki/Reference-fidelity) and [Results validation](https://github.com/obartra/ssim/wiki/Results-Validation) |
-| Compare throughput without mixing metrics              | [Library comparison](https://github.com/obartra/ssim/wiki/Comparison) and [Performance](https://github.com/obartra/ssim/wiki/Performance)                              |
-| Upgrade from the published package                     | [Migration](https://github.com/obartra/ssim/wiki/Migration)                                                                             |
+| Task                                                     | Read                                                                                                     |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Compare decoded pixels and understand the result         | [Usage](https://github.com/obartra/ssim/wiki/Usage)                                                                                     |
+| Load files, use Canvas, or move work off the UI thread   | [Node and browsers](https://github.com/obartra/ssim/wiki/Node-and-Browsers)                                                             |
+| Choose a reference-faithful or compatible profile        | [Algorithms](https://github.com/obartra/ssim/wiki/Algorithms) and [FAQ](https://github.com/obartra/ssim/wiki/FAQ)                                                      |
+| Check numerical correctness against the papers           | [Author-reference fidelity](https://github.com/obartra/ssim/wiki/Reference-fidelity) and [Results validation](https://github.com/obartra/ssim/wiki/Results-Validation) |
+| Compare throughput without mixing metrics                | [Library comparison](https://github.com/obartra/ssim/wiki/Comparison) and [Performance](https://github.com/obartra/ssim/wiki/Performance)                              |
+| Evaluate screenshot, compression and duplicate workflows | [Measured applications](https://github.com/obartra/ssim/wiki/Applications)                                                              |
+| Upgrade from the published package                       | [Migration](https://github.com/obartra/ssim/wiki/Migration)                                                                             |
 
 ## Choose a profile
 

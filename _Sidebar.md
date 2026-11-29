@@ -2,6 +2,7 @@
 
 - [Home](https://github.com/obartra/ssim/wiki/Home)
 - [Usage](https://github.com/obartra/ssim/wiki/Usage)
+- [Measured applications](https://github.com/obartra/ssim/wiki/Applications)
 - [Node, browser and worker examples](https://github.com/obartra/ssim/wiki/Node-and-Browsers)
 - [FAQ](https://github.com/obartra/ssim/wiki/FAQ)
 - [Migration](https://github.com/obartra/ssim/wiki/Migration)
