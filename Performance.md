@@ -1,5 +1,8 @@
 # Performance and numerical precision
 
+[Author-reference fidelity and throughput](https://github.com/obartra/ssim/wiki/Reference-fidelity) is the latest
+study; it adds the canonical Gaussian profile and independently published goldens.
+
 For the latest follow-up across all four modes and both grayscale conversions, see
 [All-mode optimization](https://github.com/obartra/ssim/wiki/All-mode-optimization). The direct/rolling experiments
 below retain their original bundle hashes and paired reports; they precede that

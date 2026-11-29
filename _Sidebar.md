@@ -7,6 +7,7 @@
 
 **Choose and verify**
 
+- [Author-reference fidelity](https://github.com/obartra/ssim/wiki/Reference-fidelity): published scores, paper conventions, and human-rating validation.
 - [Library comparison](https://github.com/obartra/ssim/wiki/Comparison)
 - [Algorithms and equivalence](https://github.com/obartra/ssim/wiki/Algorithms)
 - [All-mode optimization](https://github.com/obartra/ssim/wiki/All-mode-optimization): broader references, paired timings, and the decision to retain `fast`.
