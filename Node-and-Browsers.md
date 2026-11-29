@@ -14,25 +14,25 @@ npm install ssim.js sharp
 Save as `compare.mjs`, then run `node compare.mjs first.png second.png`:
 
 ```js
-import sharp from "sharp";
-import { ssim } from "ssim.js";
+import sharp from 'sharp'
+import { ssim } from 'ssim.js'
 
 async function readPixels(file) {
   const { data, info } = await sharp(file)
     .rotate()
-    .toColourspace("srgb")
+    .toColourspace('srgb')
     .ensureAlpha()
     .raw()
-    .toBuffer({ resolveWithObject: true });
-  return { width: info.width, height: info.height, data };
+    .toBuffer({ resolveWithObject: true })
+  return { width: info.width, height: info.height, data }
 }
 
-const files = process.argv.slice(2);
+const files = process.argv.slice(2)
 if (files.length !== 2)
-  throw new Error("Usage: node compare.mjs before.png after.png");
+  throw new Error('Usage: node compare.mjs before.png after.png')
 
-const [before, after] = await Promise.all(files.map(readPixels));
-console.log(ssim(before, after).mssim);
+const [before, after] = await Promise.all(files.map(readPixels))
+console.log(ssim(before, after).mssim)
 ```
 
 This example compares RGB channels and ignores alpha, as the core algorithm does.
@@ -47,24 +47,24 @@ With a bundler, import `ssim` as above. Without a bundler, load a version-pinned
 
 ```js
 async function readPixels(url) {
-  const image = new Image();
-  image.crossOrigin = "anonymous";
-  image.src = url;
-  await image.decode();
-  const canvas = document.createElement("canvas");
-  canvas.width = image.naturalWidth;
-  canvas.height = image.naturalHeight;
-  const context = canvas.getContext("2d");
-  if (!context) throw new Error("Canvas 2D is unavailable");
-  context.drawImage(image, 0, 0);
-  return context.getImageData(0, 0, canvas.width, canvas.height);
+  const image = new Image()
+  image.crossOrigin = 'anonymous'
+  image.src = url
+  await image.decode()
+  const canvas = document.createElement('canvas')
+  canvas.width = image.naturalWidth
+  canvas.height = image.naturalHeight
+  const context = canvas.getContext('2d')
+  if (!context) throw new Error('Canvas 2D is unavailable')
+  context.drawImage(image, 0, 0)
+  return context.getImageData(0, 0, canvas.width, canvas.height)
 }
 
 const [first, second] = await Promise.all([
-  readPixels("/first.png"),
-  readPixels("/second.png"),
-]);
-console.log(ssim(first, second).mssim); // imported named function
+  readPixels('/first.png'),
+  readPixels('/second.png'),
+])
+console.log(ssim(first, second).mssim) // imported named function
 ```
 
 Cross-origin image servers must allow CORS, or canvas pixel reads will fail. Loading

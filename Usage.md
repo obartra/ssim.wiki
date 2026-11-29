@@ -1,8 +1,8 @@
 # Usage
 
 ```js
-import { ssim } from "ssim.js";
-const { mssim, ssim_map, performance } = ssim(image1, image2, options);
+import { ssim } from 'ssim.js'
+const { mssim, ssim_map, performance } = ssim(image1, image2, options)
 ```
 
 `image1` and `image2` are decoded RGBA objects with matching positive integer

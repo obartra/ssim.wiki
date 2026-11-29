@@ -8,16 +8,19 @@ remaining external release steps.
 
 ## Implementation
 
-The synchronous public API delegates to separate option validation, image
-preparation, numerical kernels, and result assembly modules. The default Weber
-kernel now slides five vertical column moments through the image instead of
-building five full-image prefix tables. Temporary moment storage is O(image width)
-and scores are assembled directly. Rounded integer moments stay exact as rows and
-columns enter/leave each window; fixed-point score quantization and mean order
-are preserved. Bezkrovny avoids cropped per-window arrays while preserving exact mean/moment
-accumulation order. Original downsampling computes only retained symmetric-box samples,
-preserving accumulation order. Reference, fast, and Bezkrovny variants remain
-available; scientific algorithm differences are preserved.
+The synchronous public API separates validation, luminance preparation, kernels,
+and results. Grayscale preparation uses compact byte planes and fuses retained
+box samples with conversion; Weber rounds once before its rolling kernel. Packed
+integer conversion has an aligned little-endian path and a portable byte fallback.
+Five rolling column moments use O(width) space. Gaussian variants compute the
+five weighted moments directly; the separable version uses a row ring. Bezkrovny
+avoids per-window crops. The unused MATLAB emulation layer and its helper-only
+tests are removed. See [Algorithms](https://github.com/obartra/ssim/wiki/Algorithms) for the equations and
+[Dependencies](https://github.com/obartra/ssim/wiki/Dependencies) for the cleanup and tooling audit.
+
+Weber preserves fixed-point moment quantization while using compensated row pooling
+and a single denominator product. Compatibility is checked to 1e-12, with measured
+last-bit errors reported separately from actual algorithm differences.
 
 Float64 moment buffers correct signed 32-bit squared-sum overflow. Explicit
 truncation preserves the existing fixed-point quantization. Independent constant
@@ -61,13 +64,13 @@ or WASM runtime in the package. See [Performance](https://github.com/obartra/ssi
 ## Validation evidence
 
 Final checks on Node 24.22.3 pass after a clean `npm ci`: lint, build, source/test
-TypeScript checks, 175 native tests, and 100% native V8 unit coverage for lines,
-branches, and functions. The 169 unit tests also pass on minimum Node 22.14 and
+TypeScript checks, 105 native tests, and 100% native V8 unit coverage for lines,
+branches, and functions. The 99 unit tests also pass on minimum Node 22.14 and
 Node 26.13.1. IVC scientific cases run separately from the unit coverage gate;
 V8 metrics are not interchangeable with former Istanbul statement coverage.
 
 The packed consumer passes 144 compatibility configurations across five loading
-paths, exact means/maps, ESM/CJS declaration consumers, invalid inputs, and
+paths, means/maps within 1e-12, ESM/CJS declaration consumers, invalid inputs, and
 independent 181/182/256-window overflow checks. All six ESM/script browser checks
 pass in Chromium, Firefox, and WebKit. Local WebKit uses temporary user-space
 libraries; [Validation](https://github.com/obartra/ssim/wiki/Validation) documents this environment setup and the
@@ -85,7 +88,7 @@ an actual LIVE-image smoke comparison with the stored reference.
 ## Local completion and external release
 
 Repository docs and the local wiki clone describe the same candidate. The package,
-source patch, wiki patch, and [completion checklist](https://github.com/obartra/ssim/blob/master/docs/Completion.md) are prepared
+source patch, wiki patch, and [completion checklist](https://github.com/obartra/ssim/wiki/Completion) are prepared
 for local review. No push, repository unarchive, npm publication, or remote wiki
 edit occurred in the completed local milestone. Release follow-through was later
 authorized; see [Release status](https://github.com/obartra/ssim/wiki/Release-status) for the current access/approval

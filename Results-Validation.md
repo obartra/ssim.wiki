@@ -3,7 +3,8 @@
 These are historical results, not a new benchmark of the modernization branch.
 For the current candidate's independent numerical regressions, compatibility checks,
 browser tests, and supported research commands, see
-[Validation](https://github.com/obartra/ssim/wiki/Validation).
+[Validation](https://github.com/obartra/ssim/wiki/Validation) and
+[Algorithms and equivalence](https://github.com/obartra/ssim/wiki/Algorithms).
 
 Validation has been done against Matlab script results using the [IVC](http://www2.irccyn.ec-nantes.fr/ivcdb/) and [LIVE](http://live.ece.utexas.edu/research/quality) databases compared with the javascript implementation.
 
@@ -19,7 +20,7 @@ Thus, this project focuses on the exact reproduction of the Matlab scripts resul
 
 | Reported Results                                                               | Computed Results                                                               |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| ![](https://github.com/obartra/ssim/blob/master/generate/reported_results.png) | ![](https://github.com/obartra/ssim/blob/master/generate/computed_results.png) |
+| ![](https://raw.githubusercontent.com/obartra/ssim/master/generate/reported_results.png) | ![](https://raw.githubusercontent.com/obartra/ssim/master/generate/computed_results.png) |
 | correlation: 0.828, root-mean-square-error: 68.752                             | correlation: 0.821, root-mean-square-error: 68.752                             |
 
 You can find more information on how these graphs were generated [here](https://github.com/obartra/ssim/blob/master/generate/README.md).
@@ -28,8 +29,8 @@ Bezkrovny's SSIM implementation is also available. The following graph shows how
 
 | JPEG Results                                                                 | Gaussian Blur                                                                      |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| ![](https://github.com/obartra/ssim/blob/master/generate/bezkrovny/jpeg.png) | ![](https://github.com/obartra/ssim/blob/master/generate/bezkrovny/gblur.png)      |
+| ![](https://raw.githubusercontent.com/obartra/ssim/master/generate/bezkrovny/jpeg.png) | ![](https://raw.githubusercontent.com/obartra/ssim/master/generate/bezkrovny/gblur.png)      |
 | White Noise                                                                  | Fast Fading                                                                        |
-| ![](https://github.com/obartra/ssim/blob/master/generate/bezkrovny/wn.png)   | ![](https://github.com/obartra/ssim/blob/master/generate/bezkrovny/fastfading.png) |
+| ![](https://raw.githubusercontent.com/obartra/ssim/master/generate/bezkrovny/wn.png)   | ![](https://raw.githubusercontent.com/obartra/ssim/master/generate/bezkrovny/fastfading.png) |
 
 Additional information on this graph and how to replicate it is available [here](https://github.com/obartra/ssim/blob/master/generate/bezkrovny/README.md).
