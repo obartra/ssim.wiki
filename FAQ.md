@@ -1,39 +1,120 @@
-# FAQ
+# Frequently asked questions
 
-## What input does the package accept?
+## Which version does this guide describe?
 
-Decoded RGBA pixels: `{ width, height, data }`. Use a Uint8ClampedArray, Uint8Array,
-or Node Buffer with exactly `width * height * 4` bytes. Decode files and URLs first. See
-[Node and browsers](https://github.com/obartra/ssim/wiki/Node-and-Browsers).
+The prepared, **unpublished 4.x candidate**, `4.0.0-next.0`. The last checked npm
+stable version is 3.5.0; installing it does not provide the new `gaussian` profile
+or 4.x validation/build behavior. See [Migration](https://github.com/obartra/ssim/wiki/Migration). These local wiki
+changes are not published either.
 
-## Is SSIM a percentage? Can scores be negative?
+## What input does SSIM.js accept?
 
-SSIM is a similarity metric, not a percentage or probability. Negative scores are
-possible. Calibrate any threshold against representative application data.
+Two decoded RGBA objects with matching positive integer `width`/`height` and exactly
+`width * height * 4` bytes in `data`. Browser `ImageData`, `Uint8Array`,
+`Uint8ClampedArray`, and Node `Buffer` work. Decode files/URLs first; the comparison
+itself is synchronous. See [image-loading examples](https://github.com/obartra/ssim/wiki/Node-and-Browsers).
 
-## Why do two environments give different results?
+Alpha is ignored. Composite transparent images against the same background before
+comparing if rendered transparency matters. Apply the same orientation, color
+handling and dimensions to both images. The library does not align or resize them.
 
-Check decoded pixels, color handling, alpha compositing, package version, algorithm,
-grayscale conversion, and downsampling. The default Weber implementation approximates
-SSIM; use explicit settings when comparing against a reference implementation.
+## Which algorithm should I choose?
 
-## Replicating historical results
+| Goal                                          | Selection                           |
+| --------------------------------------------- | ----------------------------------- |
+| Reproduce the authors' Gaussian reference     | `{ ssim: 'gaussian' }` in 4.x       |
+| Keep the existing 3.5.0 default configuration | Leave the default `weber` selection |
+| Use a coarse map with partial edge blocks     | `{ ssim: 'bezkrovny' }`             |
+| Reproduce the old optimized Gaussian path     | `{ ssim: 'fast' }`                  |
+| Reproduce the old direct MATLAB-port path     | `{ ssim: 'original' }`              |
 
-Octave builds can decode the same image differently. In particular, a GraphicsMagick
-warning about a 16-bit-per-pixel limit can lead to small differences sufficient to
-fail exact comparisons. Compare decoded pixels before changing expected scores.
+The names `original` and `fast` describe implementation history. They do not give
+stronger author-reference fidelity than `gaussian`. See [Algorithms](https://github.com/obartra/ssim/wiki/Algorithms)
+and [Reference fidelity](https://github.com/obartra/ssim/wiki/Reference-fidelity) for exact configuration differences.
 
-## Does the package use WASM?
+## Why does original differ from the authors' published scores?
 
-No. An opt-in WASM implementation was measured and removed because it did not
-provide a meaningful speedup. A Go executable was also slower end to end and is
-not included. The optimized JavaScript implementation stays synchronous and has
-no runtime dependencies. See [Performance](https://github.com/obartra/ssim/wiki/Performance).
+The historical port/recreation uses a different sampling origin for even-sized
+averaging windows and rounded grayscale coefficients. The new Gaussian profile
+corrects both. It matches all 1,167 published LIVE/IVC records within 7.25e-14 in
+the recorded run, and reproduces their reported rank correlations. This does not
+show that the authors' published data were inconsistent.
 
-## Why does version 4 reject a small image?
+The old `fast` and `original` profiles remain compatible. Opting into `gaussian`
+can change scores by up to about 0.047 on LIVE and 0.122 on IVC; review application
+thresholds when switching. A matching decoded image/configuration is necessary
+for meaningful comparisons across implementations.
 
-The sliding-window algorithms need an effective image at least as large as their
-window after downsampling. Lower `windowSize`, avoid downsampling when appropriate,
-or select an algorithm suited to partial windows. Bezkrovny continues to support
-1x1 images. The fast implementation rounds even window sizes up to the next odd
-kernel size. Version 4 reports a RangeError instead of propagating an empty/invalid map.
+## Does the npm package include an image-file CLI?
+
+No image-loading CLI is exposed by the current package manifest. Use the runnable
+Node file example in [Node and browsers](https://github.com/obartra/ssim/wiki/Node-and-Browsers). The repository's
+`research` and validation commands are development/reproduction tools, not a
+replacement public image-loading API. Old wiki path/CLI examples are historical.
+
+## Is the score a percentage? Can it be negative?
+
+SSIM is a similarity measure, not a percentage or probability. Negative covariance
+can produce negative scores; a contrast-reversed checkerboard is an analytical
+example. Do not clamp the returned values before numerical validation. A higher
+mean score generally indicates greater similarity under the chosen configuration.
+
+There is no universal pass/fail threshold. Calibrate it using representative
+examples and the kinds of changes your application considers acceptable.
+
+## Does a score of 1 prove that every pixel is identical?
+
+No. Alpha is ignored; different colors can map to the same luminance; downsampling
+and window selection can hide local differences. Other libraries may also use
+alternative pooling rules. If exact byte equality is required, compare the decoded
+buffers directly. SSIM answers a structural-similarity question.
+
+## Does mssim mean multi-scale SSIM?
+
+No. The result field `mssim` is the **mean of local SSIM scores**. It is not MS-SSIM,
+the distinct multi-scale algorithm. Historical MS-SSIM/IW-SSIM research files in
+this repository do not add those algorithms to the public runtime API.
+
+## Does maxSize cap both image dimensions?
+
+No. With automatic downsampling, the stride is based on the shorter dimension;
+`maxSize` is a scale parameter, not an output-size guarantee. A 512×512 image at
+`maxSize: 256` uses stride 2, retaining 256×256 samples and a 246×246 map with an
+11-pixel dense window. A 256×1024 image uses stride 1 and retains its dimensions.
+Use `downsample: false` to keep every input sample, accepting the extra work.
+
+## Why does a small image throw RangeError?
+
+Dense Gaussian/Weber windows must fit after downsampling. The legacy `fast` mode
+rounds an even window to the next odd size: a requested window of 2 needs at least
+3×3 effective pixels. `gaussian` retains the requested even size. Bezkrovny supports
+partial blocks, including 1×1 inputs. See [Usage](https://github.com/obartra/ssim/wiki/Usage) for validation rules.
+
+## Why do browsers or decoders produce different scores?
+
+First compare decoded RGBA bytes, then package version, profile, grayscale,
+downsampling and window settings. Color management, orientation and alpha
+compositing can change the inputs. Sharing a decoded fixture isolates the library
+from decoder differences. Historical Octave decoder warnings are additional
+possible input differences, not an explanation for every reference discrepancy.
+
+## Is WASM or a native executable required?
+
+No. The library is synchronous JavaScript with zero runtime dependencies. The
+measured own WASM/Go probes were excluded because they did not justify shipping.
+That does not establish that every possible WASM design is slower. External SIMD
+comparisons have different precision/output contracts. See [Performance](https://github.com/obartra/ssim/wiki/Performance).
+
+## How do I keep a browser UI responsive?
+
+Run large comparisons in a worker. Loading/decoding can be asynchronous, but `ssim`
+itself is synchronous. The [worker example](https://github.com/obartra/ssim/wiki/Node-and-Browsers#browser-worker)
+keeps the comparison off the main thread. The `performance` result is coarse
+elapsed milliseconds, not a portable performance guarantee.
+
+## Which browsers have actually been tested?
+
+Local evidence covers Chromium, Firefox, WebKit and current/previous vendor
+Chrome, Edge and Firefox builds. WebKit is an engine proxy, not an actual Safari
+release test. Actual Safari and hosted Windows/macOS checks remain external
+release gates. See [Validation](https://github.com/obartra/ssim/wiki/Validation) for the recorded versions and limits.

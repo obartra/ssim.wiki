@@ -1,36 +1,88 @@
 # Results validation
 
-These are historical results, not a new benchmark of the modernization branch.
-For the current candidate's independent numerical regressions, compatibility checks,
-browser tests, and supported research commands, see
-[Validation](https://github.com/obartra/ssim/wiki/Validation) and
-[Algorithms and equivalence](https://github.com/obartra/ssim/wiki/Algorithms).
+## Current reference results
 
-Validation has been done against Matlab script results using the [IVC](http://www2.irccyn.ec-nantes.fr/ivcdb/) and [LIVE](http://live.ece.utexas.edu/research/quality) databases compared with the javascript implementation.
+The 4.x `gaussian` profile reproduces the SSIM authors' published numerical results.
+<!-- RESULTS_REFERENCE:START -->
 
-The historical validation targeted the original/reference algorithm using [Octave](https://www.gnu.org/software/octave/). This is not a claim that all implementations or default settings produce identical values. Record the algorithm, grayscale conversion, downsampling, decoder, and package version when reproducing a comparison.
+A full run checks **982 LIVE records and 185 IVC distorted images**, with maximum
+absolute mean-score error **7.25e-14**. Published MAT scores are exported unchanged;
+encoded/decoded input hashes and settings are recorded. This is separate from
+compatibility with the old JavaScript implementation.
 
-Note that the original Matlab scripts published by Wang et al., 2004 generate slightly different results than the ones they published (~1%). There are several potential sources for these discrepancies:
+```js
+const result = ssim(referenceRGBA, testRGBA, { ssim: 'gaussian' })
+```
 
-- Octave / Matlab implementation differences
-- Usage of unreported non default values in the original study, like using a different downsizing factor by taking into account the specific distance between subjects and images.
-- LIVE results are validated against the "Release 2" dataset which is more complete but computes [MOS](https://en.wikipedia.org/wiki/Mean_opinion_score) scores slightly differently. The original study used "Release 1" since it was the only one available at the time.
+This profile is new in the **unpublished 4.x candidate**. The default remains Weber.
+The current npm 3.5.0 release does not provide this profile.
 
-Thus, this project focuses on the exact reproduction of the Matlab scripts results in the JS implementation. That being said, differences between reported and computed results don't seem significant. The following plots illustrate both cases:
+| Subjective dataset | Rated distorted images | Reproduced Spearman | Reproduced Kendall tau-b |
+| --- | ---: | ---: | ---: |
+| LIVE Release 2 | 779 | 0.947904 | 0.796291 |
+| IVC | 185 | 0.901820 | 0.722305 |
 
-| Reported Results                                                               | Computed Results                                                               |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| ![](https://raw.githubusercontent.com/obartra/ssim/master/generate/reported_results.png) | ![](https://raw.githubusercontent.com/obartra/ssim/master/generate/computed_results.png) |
-| correlation: 0.828, root-mean-square-error: 68.752                             | correlation: 0.821, root-mean-square-error: 68.752                             |
+<!-- RESULTS_REFERENCE:END -->
 
-You can find more information on how these graphs were generated [here](https://github.com/obartra/ssim/blob/master/generate/README.md).
+LIVE's 203 original-image records are included in numerical reproduction but
+excluded from subjective correlation. LIVE uses negated DMOS so higher means
+better quality; IVC MOS already has that direction. These are rank correlations,
+not a new subjective experiment or proof of universal perceptual superiority.
 
-Bezkrovny's SSIM implementation is also available. The following graph shows how these different algorithms correlate with MOS for different kinds of distortions from the LIVE dataset Release 2:
+See [Reference fidelity](https://github.com/obartra/ssim/wiki/Reference-fidelity) for mathematical equivalence,
+preprocessing corrections, competitor settings, raw reports and limitations;
+[Validation](https://github.com/obartra/ssim/wiki/Validation) covers the independent equations, maps and browser gates.
 
-| JPEG Results                                                                 | Gaussian Blur                                                                      |
-| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| ![](https://raw.githubusercontent.com/obartra/ssim/master/generate/bezkrovny/jpeg.png) | ![](https://raw.githubusercontent.com/obartra/ssim/master/generate/bezkrovny/gblur.png)      |
-| White Noise                                                                  | Fast Fading                                                                        |
-| ![](https://raw.githubusercontent.com/obartra/ssim/master/generate/bezkrovny/wn.png)   | ![](https://raw.githubusercontent.com/obartra/ssim/master/generate/bezkrovny/fastfading.png) |
+## What changed from the historical wiki explanation?
 
-Additional information on this graph and how to replicate it is available [here](https://github.com/obartra/ssim/blob/master/generate/bezkrovny/README.md).
+The old page attributed roughly 1% disagreement to possible MATLAB/Octave behavior,
+unreported study settings or dataset changes. Those explanations were speculative.
+The current investigation verified the reference code and score files against the
+authors' downloads and traced the port/recreation's mismatch to even-box sampling
+alignment and grayscale-coefficient precision. Correcting those conventions removes
+the discrepancy in the full published-score run.
+
+It is therefore inaccurate to present the historical mismatch as evidence that
+the authors' code disagrees with their published results. Matching an Octave
+recreation or the old port alone does not establish published-reference fidelity.
+
+## Historical plots
+
+The older images remain available as research provenance. They have not been
+regenerated as current 4.x accuracy measurements:
+
+| Historical published-score plot                                                          | Historical recreation plot                                                                  |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| ![Historical published SSIM versus normalized opinion](https://raw.githubusercontent.com/obartra/ssim/master/generate/reported_results.png) | ![Historical Octave recreation versus normalized opinion](https://raw.githubusercontent.com/obartra/ssim/master/generate/computed_results.png) |
+
+The old quoted correlation/RMSE figures have incomplete calculation/normalization
+provenance and are not used as current accuracy claims. They must not be compared
+directly with the fresh Spearman/Kendall results above. The exact old page is
+preserved in [the historical archive](https://github.com/obartra/ssim/blob/master/docs/history/Results-validation-original.md),
+with its superseded assertions explicitly identified.
+
+Earlier Bezkrovny plots also describe a historical configuration:
+
+| JPEG                                                                    | Gaussian blur                                                                   |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| ![Historical Bezkrovny JPEG comparison](https://raw.githubusercontent.com/obartra/ssim/master/generate/bezkrovny/jpeg.png) | ![Historical Bezkrovny blur comparison](https://raw.githubusercontent.com/obartra/ssim/master/generate/bezkrovny/gblur.png)        |
+| White noise                                                             | Fast fading                                                                     |
+| ![Historical Bezkrovny noise comparison](https://raw.githubusercontent.com/obartra/ssim/master/generate/bezkrovny/wn.png)  | ![Historical Bezkrovny fading comparison](https://raw.githubusercontent.com/obartra/ssim/master/generate/bezkrovny/fastfading.png) |
+
+Bezkrovny uses different sampling from the Gaussian reference. A high correlation
+with MOS does not make their numerical scores interchangeable.
+
+## Reproduce the current checks
+
+From the repository root, after `npm ci` and `npm run build`:
+
+```sh
+npm run validate:reference -- --output /tmp/author-reference.json
+npm run validate:corpus -- --output /tmp/legacy-compatibility.json
+```
+
+The first command tests the independent published reference; the second tests
+legacy compatibility in both historical grayscale modes. Optional competitor and
+subjective-analysis commands are in [Reference fidelity](https://github.com/obartra/ssim/wiki/Reference-fidelity).
+Historical MATLAB/Octave workflows remain documented under
+[research artifacts](https://github.com/obartra/ssim/blob/master/generate/README.md); they do not replace the new gate.
