@@ -6,6 +6,7 @@ TypeScript declarations and no runtime dependencies. Image loading is separate.
 - [Usage](https://github.com/obartra/ssim/wiki/Usage): inputs, options, outputs, and score interpretation.
 - [Node and browsers](https://github.com/obartra/ssim/wiki/Node-and-Browsers): complete image-loading examples.
 - [Migration](https://github.com/obartra/ssim/wiki/Migration): the proposed 4.x contract and platform changes.
+- [Library comparison](https://github.com/obartra/ssim/wiki/Comparison): reproducible timings, native/JS alternatives, and metric/output differences.
 - [Performance](https://github.com/obartra/ssim/wiki/Performance): measured JS improvements and excluded WASM/Go experiments.
 - [Validation](https://github.com/obartra/ssim/wiki/Validation): numerical, package, browser, and research checks.
 - [Results validation](https://github.com/obartra/ssim/wiki/Results-Validation): historical scientific comparisons.
