@@ -1,1 +1,7 @@
-[SSIM.js 4](https://github.com/obartra/ssim/wiki/Home) · [Reference fidelity](https://github.com/obartra/ssim/wiki/Reference-fidelity) · [Migration](https://github.com/obartra/ssim/wiki/Migration) · [Release status](https://github.com/obartra/ssim/wiki/Release-status)
+# SSIM.js documentation has moved
+
+The maintained documentation now lives on GitHub Pages.
+
+[Read this page](https://obartra.github.io/ssim/) · [Playground](https://obartra.github.io/ssim/) · [Developer guide](https://obartra.github.io/ssim/guide.html) · [Research and results](https://obartra.github.io/ssim/research.html)
+
+This wiki is retired. Its previous content remains in Git history and the repository documentation.
