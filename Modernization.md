@@ -1,10 +1,11 @@
-# Local modernization report
+# Modernization report
 
 The current version is `ssim.js@5.0.0`. The
 5.x version covers the new runtime floor, retired AMD/ES5 support, export map,
 input validation, and corrected large-window Weber overflow. See
 [Migration](https://github.com/obartra/ssim/wiki/Migration) for the contract and [Release](https://github.com/obartra/ssim/wiki/Release) for the
-remaining external release steps.
+publishing procedure. Earlier measurement counts below describe their recorded milestones;
+[Release status](https://github.com/obartra/ssim/wiki/Release-status) records the current verification.
 
 ## Implementation
 
@@ -75,7 +76,8 @@ consumers, invalid inputs, and
 independent 181/182/256-window overflow checks. All six ESM/script browser checks
 pass in Chromium, Firefox, and WebKit. Local WebKit uses temporary user-space
 libraries; [Validation](https://github.com/obartra/ssim/wiki/Validation) documents this environment setup and the
-remaining actual Safari and hosted/platform CI release checks. Current and previous
+historical environment limits. Actual Safari and hosted Windows/macOS CI now pass
+for the release commit. Current and previous
 Chrome, Edge, and Firefox vendor builds also pass; raw evidence is in
 [browser results](https://github.com/obartra/ssim/blob/master/docs/browser-results.json).
 
@@ -95,10 +97,10 @@ edit occurred in the completed local milestone. Release follow-through was later
 authorized; see [Release status](https://github.com/obartra/ssim/wiki/Release-status) for the current access/approval
 blockers and prepared platform jobs.
 
-Upstream remains archived. Its owner must restore maintenance, review the major
-version and migration, run hosted/platform release checks, and configure the npm
-trusted publisher and protected GitHub environment before publishing. The local
-release guard checks the exact candidate/tag and cannot publish by itself.
+The repository was unarchived on 2026-12-05, the modernization was merged, and
+all nine hosted CI jobs passed. npm trusted publishing is configured for the
+manual release workflow and the `master`-only `npm` environment. The local release
+guard checks the exact version/tag and cannot publish by itself.
 
 The README now includes runnable examples and the [multi-library comparison](https://github.com/obartra/ssim/wiki/Comparison),
 with isolated benchmark dependencies and explicit sampling/output differences.
