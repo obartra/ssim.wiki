@@ -1,7 +1,7 @@
 # Local modernization report
 
-The current version is `ssim.js@4.0.0`. The
-4.x version covers the new runtime floor, retired AMD/ES5 support, export map,
+The current version is `ssim.js@5.0.0`. The
+5.x version covers the new runtime floor, retired AMD/ES5 support, export map,
 input validation, and corrected large-window Weber overflow. See
 [Migration](https://github.com/obartra/ssim/wiki/Migration) for the contract and [Release](https://github.com/obartra/ssim/wiki/Release) for the
 remaining external release steps.

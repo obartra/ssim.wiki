@@ -8,6 +8,32 @@ It reports native alternatives and faster pixel-count paths alongside SSIM.js.
 scalar/SIMD Canvas APIs, both grayscale conversions, and paired per-mode timings.
 SSIM.js is not the fastest implementation across all workloads.
 
+The README presents JavaScript comparisons for the library's Node/browser audience.
+Its headline compares the current Gaussian default with the tested JavaScript
+Gaussian peer, both score-only. This detailed report retains additional algorithms
+and native measurements for engineering research. A native binding exposed through
+an npm API belongs to a different deployment category from a pure JavaScript implementation.
+
+## What a useful comparison should include
+
+| Question | Evidence to report | Current coverage |
+| --- | --- | --- |
+| How fast is the task? | Complete decoded-input latency, output type, distributions and runtime/device | Three-round Node repeated-pair results below; browser results have separate snapshots |
+| What happens with new images? | Changing both inputs, stable reference with changing comparisons, repeated-pair control; count required reference setup | Separate [changing-image study](https://github.com/obartra/ssim/blob/master/docs/Rust-changing-images.md); not a full changing-image run of every JS peer |
+| What does deployment cost? | Minified/gzip size, runtime dependencies, initialization, copying and peak memory | [Our core size](https://github.com/obartra/ssim/blob/master/docs/bundle-size.json) and zero dependencies measured; comparative startup/peak-memory/bundle costs remain unmeasured |
+| Is it faithful SSIM? | Local weights, stride, scale, preprocessing, pooling, precision, published and analytical references | [Reference fidelity](https://github.com/obartra/ssim/wiki/Reference-fidelity); speed alone does not establish equivalence |
+| Does it detect the intended problem? | Held-out misses/false alarms, localization, human-rating agreement or duplicate acceptance errors | [Controlled applications](https://github.com/obartra/ssim/wiki/Applications) and LIVE/IVC ratings; real-site defects and hard duplicate negatives remain future work |
+
+Keep Gaussian SSIM, dense uniform windows, sparse blocks and thresholded pixel
+counts in distinct comparison families. A no-map fast path answers a different
+output requirement from a requested local map; publish each output contract
+explicitly. For user-facing performance claims, match score-only APIs when available.
+The recorded full-map rows remain useful for consumers who need maps and are
+identified as such. Cold imports, decoding, DOM/Canvas readback, native/WASM setup,
+transfer and warmed comparison should be measured separately before making
+end-to-end application claims. The application probes are quality experiments,
+not a cross-library throughput ranking between raw and encoded-image APIs.
+
 For current score-only JavaScript versus exact SIMD research and native Rust,
 see the separate [changing-image comparison](https://github.com/obartra/ssim/blob/master/docs/Rust-changing-images.md). It measures
 both images changing, a stable reference, repeated pairs and rotating buffers with
@@ -34,7 +60,7 @@ uses all 36 samples, rather than the best run. Library-internal threading defaul
 just like JS module import. This is a warm-throughput benchmark on a shared host.
 
 Input hashes must match across every library and round. The harness rejects modified
-inputs/non-finite results, checks explicit Weber versus the 3.5.0 default and verifies the v4 default against the author profile, verifies the two
+inputs/non-finite results, checks explicit Weber versus the 3.5.0 default and verifies the v5 default against the author profile, verifies the two
 pixel-counter adapters agree, and checks the related block-score implementations.
 
 ## Environment and versions

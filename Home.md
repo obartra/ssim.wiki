@@ -7,7 +7,7 @@ when you need local scores; the default returns the mean score.
 
 [Quick start](https://github.com/obartra/ssim/blob/master/README.md#quick-start) · [Interactive demo](https://github.com/obartra/ssim/blob/master/demo/README.md) · [API](https://github.com/obartra/ssim/wiki/Usage)
 
-Version 4 defaults to the original authors' Gaussian SSIM reference, with
+Version 5 defaults to the original authors' Gaussian SSIM reference, with
 MATLAB-compatible luminance and scale alignment. Consumers need no runtime dependencies. The complete core is 4.91 KiB gzip;
 [measured bundle sizes](https://github.com/obartra/ssim/blob/master/docs/bundle-size.json) include the optional browser entry.
 
